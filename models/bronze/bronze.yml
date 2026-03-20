@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: raw_vra
+    description: "Dados brutos do VRA (Voo Regular Ativo) da ANAC, filtrados para o grupo Azul."
+    columns:
+      - name: icao_origem
+        description: "Código ICAO do aeroporto de origem"
+        tests:
+          - not_null
+      - name: icao_destino
+        description: "Código ICAO do aeroporto de destino"
+        tests:
+          - not_null
+      - name: data_ref
+        description: "Data de referência do registro (mensal)"
+        tests:
+          - not_null
+
+  - name: raw_aerodromos
+    description: "Cadastro de aeródromos públicos brasileiros da ANAC."
+    columns:
+      - name: codigo_oaci
+        description: "Código OACI único do aeródromo"
+        tests:
+          - not_null
+          - unique

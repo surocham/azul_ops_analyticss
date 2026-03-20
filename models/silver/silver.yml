@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_vra
+    description: "VRA limpo e padronizado. Empresa separada do nome, UF extraída, ano e mês calculados."
+    columns:
+      - name: icao_empresa
+        description: "Código ICAO da empresa aérea"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['AZU', 'ACN']
+      - name: icao_origem
+        tests:
+          - not_null
+      - name: icao_destino
+        tests:
+          - not_null
+      - name: ano
+        tests:
+          - not_null
+
+  - name: stg_aerodromos
+    description: "Aeródromos limpos com altitude convertida e flag de ativo."
+    columns:
+      - name: codigo_oaci
+        tests:
+          - not_null
+          - unique
+      - name: situacao
+        tests:
+          - accepted_values:
+              values: ['Cadastrado', 'Interditado']

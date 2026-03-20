@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: mart_pontualidade
+    description: "KPIs de pontualidade e cancelamento por rota, empresa, mês e ano. Base para dashboards operacionais."
+    columns:
+      - name: ano
+        description: "Ano de referência"
+        tests:
+          - not_null
+      - name: mes
+        description: "Mês de referência"
+        tests:
+          - not_null
+      - name: icao_empresa
+        description: "Código ICAO da empresa aérea"
+        tests:
+          - not_null
+      - name: icao_origem
+        description: "Código ICAO do aeroporto de origem"
+        tests:
+          - not_null
+      - name: icao_destino
+        description: "Código ICAO do aeroporto de destino"
+        tests:
+          - not_null
+      - name: otp_estimado
+        description: "On-Time Performance estimado (% de voos sem atraso acima de 30min)"
+        tests:
+          - not_null
+
+  - name: mart_rotas
+    description: "Ranking de rotas por volume de etapas, com OTP, cancelamento e coordenadas geográficas para mapa."
+    columns:
+      - name: icao_origem
+        description: "Código ICAO do aeroporto de origem"
+        tests:
+          - not_null
+      - name: icao_destino
+        description: "Código ICAO do aeroporto de destino"
+        tests:
+          - not_null
+      - name: total_etapas
+        description: "Total de etapas previstas na rota no período"
+        tests:
+          - not_null
+      - name: otp_estimado
+        description: "On-Time Performance estimado da rota"
+        tests:
+          - not_null
